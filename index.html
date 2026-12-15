@@ -308,39 +308,13 @@ body {
   transform: translateY(0); 
 }
 
-/* Services Section */
-.services {
-  background: var(--light-blue);
-  padding: 70px 60px;
-}
-
-.services-container {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.services-header {
-  text-align: center;
-  margin-bottom: 40px;
-}
-
+.services { background: var(--light-blue); padding: 70px 60px; }
+.services-container { max-width: 1200px; margin: 0 auto; }
+.services-header { text-align: center; margin-bottom: 40px; }
 .services-header h2 { font-size: 2rem; color: var(--primary-green); margin: 0 0 8px; }
 .services-header h3 { font-size: 1.1rem; color: var(--text-dark); font-weight: 400; margin: 0; }
-
-/* Split layout: cards left, tools right */
-.services-layout {
-  display: grid;
-  grid-template-columns: 1.7fr 1fr;
-  gap: 40px;
-  align-items: start;
-}
-
-.service-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);   /* 2 per row, 3 rows */
-  gap: 20px;
-}
-
+.services-layout { display: grid; grid-template-columns: 1.7fr 1fr; gap: 40px; align-items: start; }
+.service-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 .service-card {
   background: var(--off-white);
   padding: 24px;
@@ -349,64 +323,59 @@ body {
   text-align: center;
   transition: transform 0.3s ease;
 }
-
 .service-card:hover { transform: translateY(-6px); }
 .service-icon { font-size: 2rem; margin-bottom: 10px; }
 .service-card h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--text-dark); }
 .service-card p { margin: 0; font-size: 0.92rem; line-height: 1.5; color: var(--text-dark); }
-
-/* Tools panel */
 .tools-panel {
-  background: #fff;
-  padding: 30px 25px;
-  border-radius: 16px;
+  background: #fff; padding: 30px 25px; border-radius: 16px;
   border-left: 5px solid var(--primary-green);
   box-shadow: 0 4px 14px rgba(0,0,0,0.15);
-  position: sticky;
-  top: 100px;
-  text-align: center;
+  position: sticky; top: 100px; text-align: center;
 }
-
 .tools-panel h3 {
-  margin: 0 0 25px;
-  font-size: 1.6rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--primary-green);
-  font-family: Georgia, 'Times New Roman', serif;
-  font-style: italic;
+  margin: 0 0 25px; font-size: 1.6rem; text-transform: uppercase; letter-spacing: 1px;
+  color: var(--primary-green); font-family: Georgia, 'Times New Roman', serif; font-style: italic;
 }
-
-.tools-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);   /* change to 3 for a 3-column look */
-  gap: 18px 14px;
-  align-items: center;
-}
-
-.tool-logo {
-  height: 80px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.3s ease;
-}
-
-.tool-logo img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;     /* never stretches a logo */
-  display: block;
-}
-
+.tools-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 14px; align-items: center; }
+.tool-logo { height: 80px; display: flex; align-items: center; justify-content: center; transition: transform 0.3s ease; }
+.tool-logo img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
 .tool-logo:hover { transform: scale(1.08); }
+@media (max-width: 900px) { .services-layout { grid-template-columns: 1fr; } .tools-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 480px) { .service-grid { grid-template-columns: 1fr; } .tools-grid { grid-template-columns: repeat(2, 1fr); } }
 
-@media (max-width: 900px) {
-  .tools-grid { grid-template-columns: repeat(4, 1fr); }
+/* ===== NEW: ADD THESE LINES AT THE END OF YOUR SERVICES CSS ===== */
+
+/* cards become a column so the link always sits at the bottom */
+.service-card { display: flex; flex-direction: column; align-items: center; }
+
+/* "Best for" line */
+.service-card .service-for {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(20, 102, 76, 0.2);
+  font-size: 0.85rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: #3d6a63;
 }
-@media (max-width: 480px) {
-  .tools-grid { grid-template-columns: repeat(2, 1fr); }
+.service-card .service-for strong { font-style: normal; color: var(--primary-green); }
+
+/* "starting from" price: hidden until you add class "show-prices" to the section */
+.service-price { display: none; margin-top: 10px; font-weight: 700; color: var(--primary-green); }
+.show-prices .service-price { display: block; }
+
+/* WhatsApp link */
+.service-link {
+  margin-top: auto;
+  padding-top: 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary-green);
+  text-decoration: none;
 }
+.service-link span { border-bottom: 2px solid var(--primary-green); padding-bottom: 2px; }
+.service-link:hover span { border-bottom-color: transparent; }
 
 /* ===== Portfolio Project ===== */
 .portfolio {
@@ -890,54 +859,78 @@ Explore my work to see how insight-led campaigns build engaged communities and m
 
       <!-- LEFT: service cards -->
       <div class="service-grid">
+
         <div class="service-card">
-          <div class="service-icon"></div>
+          <div class="service-icon">📅</div>
           <h3>Social Media Management</h3>
           <p>Content calendars, scheduling and daily posting so your brand shows up consistently.</p>
+          <p class="service-for"><strong>Best for:</strong> small businesses with no time to post regularly.</p>
+          <p class="service-price">From KES 0,000 / month</p>
+          <a class="service-link" href="https://wa.me/254757798698?text=Hi%20Alex%2C%20I%27m%20interested%20in%20Social%20Media%20Management" target="_blank" rel="noopener noreferrer"><span>Ask about this</span></a>
         </div>
+
         <div class="service-card">
-          <div class="service-icon"></div>
+          <div class="service-icon">🎬</div>
           <h3>Content Creation</h3>
           <p>Scroll-stopping reels, graphics and event videos made to fit your brand.</p>
+          <p class="service-for"><strong>Best for:</strong> brands whose feed looks inconsistent or outdated.</p>
+          <p class="service-price">From KES 0,000 / month</p>
+          <a class="service-link" href="https://wa.me/254757798698?text=Hi%20Alex%2C%20I%27m%20interested%20in%20Content%20Creation" target="_blank" rel="noopener noreferrer"><span>Ask about this</span></a>
         </div>
+
         <div class="service-card">
-          <div class="service-icon"></div>
+          <div class="service-icon">💬</div>
           <h3>Community Management</h3>
           <p>Replying to comments and DMs and turning followers into loyal fans.</p>
+          <p class="service-for"><strong>Best for:</strong> brands with comments and DMs going unanswered.</p>
+          <p class="service-price">From KES 0,000 / month</p>
+          <a class="service-link" href="https://wa.me/254757798698?text=Hi%20Alex%2C%20I%27m%20interested%20in%20Community%20Management" target="_blank" rel="noopener noreferrer"><span>Ask about this</span></a>
         </div>
+
         <div class="service-card">
-          <div class="service-icon"></div>
+          <div class="service-icon">🎯</div>
           <h3>Paid Ads Management</h3>
           <p>Targeted campaigns that put your content in front of the right people.</p>
+          <p class="service-for"><strong>Best for:</strong> businesses ready to turn followers into customers.</p>
+          <p class="service-price">From KES 0,000 / month</p>
+          <a class="service-link" href="https://wa.me/254757798698?text=Hi%20Alex%2C%20I%27m%20interested%20in%20Paid%20Ads%20Management" target="_blank" rel="noopener noreferrer"><span>Ask about this</span></a>
         </div>
+
         <div class="service-card">
-          <div class="service-icon"></div>
-          <h3>Analytics & Reporting</h3>
+          <div class="service-icon">📊</div>
+          <h3>Analytics &amp; Reporting</h3>
           <p>Clear monthly reports showing what worked and what to do next.</p>
+          <p class="service-for"><strong>Best for:</strong> owners who want to see results, not guess.</p>
+          <p class="service-price">From KES 0,000 / month</p>
+          <a class="service-link" href="https://wa.me/254757798698?text=Hi%20Alex%2C%20I%27m%20interested%20in%20Analytics%20and%20Reporting" target="_blank" rel="noopener noreferrer"><span>Ask about this</span></a>
         </div>
+
         <div class="service-card">
-          <div class="service-icon"></div>
+          <div class="service-icon">✨</div>
           <h3>Brand Strategy</h3>
           <p>A clear voice, look and content plan that makes your brand memorable.</p>
+          <p class="service-for"><strong>Best for:</strong> new brands, or ones unsure what to post.</p>
+          <p class="service-price">From KES 0,000</p>
+          <a class="service-link" href="https://wa.me/254757798698?text=Hi%20Alex%2C%20I%27m%20interested%20in%20Brand%20Strategy" target="_blank" rel="noopener noreferrer"><span>Ask about this</span></a>
         </div>
+
       </div>
 
-      <!-- RIGHT: tools -->
-<aside class="tools-panel">
-  <h3>Tools I Work With!</h3>
-  <div class="tools-grid">
-    <div class="tool-logo"><img src="canva.jpeg" alt="Canva"></div>
-    <div class="tool-logo"><img src="capcut.jpeg" alt="CapCut"></div>
-    <div class="tool-logo"><img src="pinterest.jpeg" alt="Pinterest"></div>
-    <div class="tool-logo"><img src="tiktok-studio.jpeg" alt="TikTok Studio"></div>
-    <div class="tool-logo"><img src="google-workspace.jpeg" alt="Google Workspace"></div>
-    <div class="tool-logo"><img src="instagram.png" alt="Instagram"></div>
-  </div>
-</aside>
+      <!-- RIGHT: tools (unchanged) -->
+      <aside class="tools-panel">
+        <h3>Tools I Work With!</h3>
+        <div class="tools-grid">
+          <div class="tool-logo"><img src="canva.jpeg" alt="Canva"></div>
+          <div class="tool-logo"><img src="capcut.jpeg" alt="CapCut"></div>
+          <div class="tool-logo"><img src="pinterest.jpeg" alt="Pinterest"></div>
+          <div class="tool-logo"><img src="tiktok-studio.jpeg" alt="TikTok Studio"></div>
+          <div class="tool-logo"><img src="google-workspace.jpeg" alt="Google Workspace"></div>
+          <div class="tool-logo"><img src="instagram.png" alt="Instagram"></div>
+        </div>
+      </aside>
 
     </div>
 
-    <!-- WhatsApp button -->
     <div class="services-cta">
       <!-- paste your "Let's chat" WhatsApp <a> here -->
     </div>
