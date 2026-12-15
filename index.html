@@ -524,66 +524,101 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .slides { transition: none; }
 }
-/* ===== Testimonials ===== */
 .testimonials { background: var(--off-white); padding: 80px 60px; }
 .testi-container { max-width: 1100px; margin: 0 auto; text-align: center; }
 .testimonials h2 { font-size: 2rem; color: var(--primary-green); margin: 0 0 8px; }
 .testi-sub { margin: 0 0 40px; }
-
-.testi-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 24px;
-  margin-bottom: 60px;
-}
-.testi-card {
-  background: #fff;
-  padding: 28px;
-  border-radius: 14px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  text-align: left;
-}
+.testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-bottom: 60px; }
+.testi-card { background: #fff; padding: 28px; border-radius: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); text-align: left; }
 .stars { color: #f5b301; font-size: 1.4rem; letter-spacing: 2px; margin-bottom: 10px; }
 .testi-text { font-family: 'Bitter', Georgia, serif; font-style: italic; line-height: 1.7; margin: 0 0 14px; }
 .testi-name { font-weight: 600; margin: 0; color: var(--primary-green); }
 
-/* Form */
-.review-form {
-  max-width: 560px;
-  margin: 0 auto;
-  background: #fff;
-  padding: 30px;
-  border-radius: 16px;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
-  text-align: left;
-}
+.review-form { max-width: 560px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 16px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); text-align: left; }
 .review-form h3 { margin: 0 0 20px; text-align: center; color: var(--primary-green); }
 .review-form label, .rate-label { display: block; font-weight: 500; margin: 14px 0 6px; }
-.review-form input[type="text"], .review-form textarea {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 12px;
-  border: 2px solid #cfe3de;
-  border-radius: 8px;
-  font-family: inherit;
-  font-size: 1rem;
-}
-.review-form input[type="text"]:focus, .review-form textarea:focus {
-  outline: none;
-  border-color: var(--primary-green);
-}
-
-/* Star picker */
+.review-form input[type="text"], .review-form textarea { width: 100%; box-sizing: border-box; padding: 12px; border: 2px solid #cfe3de; border-radius: 8px; font-family: inherit; font-size: 1rem; }
+.review-form input[type="text"]:focus, .review-form textarea:focus { outline: none; border-color: var(--primary-green); }
 .star-rating { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 4px; }
 .star-rating input { position: absolute; opacity: 0; }
 .star-rating label { font-size: 2.2rem; line-height: 1; color: #cfd8d6; cursor: pointer; margin: 0; }
-.star-rating label:hover,
-.star-rating label:hover ~ label,
-.star-rating input:checked ~ label { color: #f5b301; }
+.star-rating label:hover, .star-rating label:hover ~ label, .star-rating input:checked ~ label { color: #f5b301; }
 .star-rating input:focus-visible + label { outline: 2px solid var(--primary-green); border-radius: 4px; }
-
 .review-form .btn { margin-top: 22px; border: 2px solid var(--primary-green); }
 .form-status { margin: 14px 0 0; font-weight: 500; text-align: center; }
+@media (max-width: 900px) { .testimonials { padding: 50px 24px; } }
+
+/* ===== NEW: ADD THESE LINES AT THE END OF YOUR TESTIMONIALS CSS ===== */
+
+/* card: green top edge, big quote mark, lift on hover (same as your service cards) */
+.testi-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-top: 40px;
+  border-top: 4px solid var(--primary-green);
+  transition: transform 0.3s ease;
+}
+.testi-card:hover { transform: translateY(-6px); }
+.testi-card::before {
+  content: "\201C";
+  position: absolute;
+  top: 8px;
+  right: 22px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--light-blue);
+  pointer-events: none;
+}
+
+.testi-text { font-size: 1.08rem; }
+.star-off { color: #cfd8d6; }          /* the empty star in a 4-star rating */
+
+/* who said it: initials circle, name, brand, link to their project */
+.testi-person {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid #e3efec;
+}
+.testi-avatar {
+  width: 44px; height: 44px; flex: none;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--primary-green);
+  color: #fff;
+  font-size: 0.9rem; font-weight: 700;
+}
+.testi-brand { margin: 0; font-size: 0.85rem; color: #3d6a63; }
+.testi-project {
+  margin-left: auto;
+  font-size: 0.85rem; font-weight: 600;
+  color: var(--primary-green);
+  text-decoration: none;
+  border-bottom: 2px solid var(--primary-green);
+}
+.testi-project:hover { border-bottom-color: transparent; }
+
+/* review form folded away until someone clicks */
+.review-toggle > summary {
+  display: inline-block;
+  list-style: none;
+  cursor: pointer;
+  padding: 12px 26px;
+  border: 2px solid var(--primary-green);
+  border-radius: 30px;
+  font-weight: 700;
+  color: var(--primary-green);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.review-toggle > summary::-webkit-details-marker { display: none; }
+.review-toggle > summary:hover,
+.review-toggle > summary:focus-visible { background: var(--primary-green); color: #fff; outline: none; }
+.review-toggle[open] > summary { margin-bottom: 24px; }
 
 @media (max-width: 900px) {
   .testimonials { padding: 50px 24px; }
@@ -1039,71 +1074,93 @@ Explore my work to see how insight-led campaigns build engaged communities and m
     </div><!-- /slides -->
   </div><!-- /slider -->
 </section>
+
 <!-- Testimonials Section -->
 <section id="testimonials" class="testimonials">
   <div class="testi-container">
     <h2>Testimonials</h2>
     <p class="testi-sub">What clients say about working with me</p>
 
-    <!-- Approved reviews: copy one card per real review -->
     <div class="testi-grid">
+
       <article class="testi-card">
-        <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★</div>
-        <p class="testi-text">“You are self driven - keep showing up.”</p>
-        <p class="testi-name">— Joy Kiruntimi, JOYEUX Comfort Home </p>
+        <!-- 4 stars as in your original. If Joy gave 5, delete the star-off span and add one more ★ -->
+        <div class="stars" role="img" aria-label="4 out of 5 stars">★★★★<span class="star-off">★</span></div>
+        <p class="testi-text">You are self driven - keep showing up.</p>
+        <div class="testi-person">
+          <span class="testi-avatar" aria-hidden="true">JK</span>
+          <div>
+            <p class="testi-name">Joy Kiruntimi</p>
+            <p class="testi-brand">JOYEUX Comfort Home</p>
+          </div>
+          <a class="testi-project" href="#portfolio">See the project</a>
+        </div>
       </article>
 
       <article class="testi-card">
         <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-        <p class="testi-text">“ Great services, very professional and passionate about your work.”</p>
-        <p class="testi-name">— Urbanus Mutuku, Umoja Company</p>
+        <p class="testi-text">Great services, very professional and passionate about your work.</p>
+        <div class="testi-person">
+          <span class="testi-avatar" aria-hidden="true">UM</span>
+          <div>
+            <p class="testi-name">Urbanus Mutuku</p>
+            <p class="testi-brand">Umoja Company</p>
+          </div>
+          <a class="testi-project" href="#portfolio">See the project</a>
+        </div>
       </article>
+
     </div>
 
-   <!-- Review form -->
-<div hidden>
-  <form name="reviews" netlify netlify-honeypot="_gotcha">
-    <input type="hidden" name="form-name" value="reviews">
-    <input type="text" name="name">
-    <input type="text" name="brand">
-    <input type="text" name="rating">
-    <textarea name="message"></textarea>
-    <input type="text" name="_gotcha">
-  </form>
-</div>
+    <!-- Hidden form so Netlify detects it (unchanged) -->
+    <div hidden>
+      <form name="reviews" netlify netlify-honeypot="_gotcha">
+        <input type="hidden" name="form-name" value="reviews">
+        <input type="text" name="name">
+        <input type="text" name="brand">
+        <input type="text" name="rating">
+        <textarea name="message"></textarea>
+        <input type="text" name="_gotcha">
+      </form>
+    </div>
 
-<!-- Your actual visible form -->
-    <form class="review-form" id="reviewForm" name="reviews" method="POST" data-netlify="true" netlify-honeypot="_gotcha">
-  <input type="hidden" name="form-name" value="reviews">
+    <!-- Your visible form, now folded inside <details> (form itself is unchanged) -->
+    <details class="review-toggle">
+      <summary>Worked with me? Leave a review</summary>
 
-      <h3>Worked with me? Leave a review</h3>
+      <form class="review-form" id="reviewForm" name="reviews" method="POST" data-netlify="true" netlify-honeypot="_gotcha">
+        <input type="hidden" name="form-name" value="reviews">
 
-      <label for="rName">Your name</label>
-      <input type="text" id="rName" name="name" required>
+        <h3>Worked with me? Leave a review</h3>
 
-      <label for="rBrand">Brand or business (optional)</label>
-      <input type="text" id="rBrand" name="brand">
+        <label for="rName">Your name</label>
+        <input type="text" id="rName" name="name" required>
 
-      <span class="rate-label" id="rateLabel">Your rating</span>
-      <div class="star-rating" role="radiogroup" aria-labelledby="rateLabel">
-        <input type="radio" id="star5" name="rating" value="5" required><label for="star5" title="5 stars">★</label>
-        <input type="radio" id="star4" name="rating" value="4"><label for="star4" title="4 stars">★</label>
-        <input type="radio" id="star3" name="rating" value="3"><label for="star3" title="3 stars">★</label>
-        <input type="radio" id="star2" name="rating" value="2"><label for="star2" title="2 stars">★</label>
-        <input type="radio" id="star1" name="rating" value="1"><label for="star1" title="1 star">★</label>
-      </div>
+        <label for="rBrand">Brand or business (optional)</label>
+        <input type="text" id="rBrand" name="brand">
 
-      <label for="rMsg">Your message</label>
-      <textarea id="rMsg" name="message" rows="4" required></textarea>
+        <span class="rate-label" id="rateLabel">Your rating</span>
+        <div class="star-rating" role="radiogroup" aria-labelledby="rateLabel">
+          <input type="radio" id="star5" name="rating" value="5" required><label for="star5" title="5 stars">★</label>
+          <input type="radio" id="star4" name="rating" value="4"><label for="star4" title="4 stars">★</label>
+          <input type="radio" id="star3" name="rating" value="3"><label for="star3" title="3 stars">★</label>
+          <input type="radio" id="star2" name="rating" value="2"><label for="star2" title="2 stars">★</label>
+          <input type="radio" id="star1" name="rating" value="1"><label for="star1" title="1 star">★</label>
+        </div>
 
-      <!-- spam trap: real people never see or fill this -->
-      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+        <label for="rMsg">Your message</label>
+        <textarea id="rMsg" name="message" rows="4" required></textarea>
 
-      <button type="submit" class="btn primary">Submit review</button>
-      <p class="form-status" id="formStatus" role="status"></p>
-    </form>
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+
+        <button type="submit" class="btn primary">Submit review</button>
+        <p class="form-status" id="formStatus" role="status"></p>
+      </form>
+    </details>
+
   </div>
 </section>
+
 <!-- Contact Section -->
 <section id="contact" class="contact">
   <div class="contact-container">
